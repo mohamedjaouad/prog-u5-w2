@@ -1,12 +1,17 @@
 package mohamedjaouad.prog_u5_w2.controllers;
 
 import mohamedjaouad.prog_u5_w2.entities.Viaggio;
+import mohamedjaouad.prog_u5_w2.exceptions.ValidationException;
+import mohamedjaouad.prog_u5_w2.payloads.ViaggioPayload;
 import mohamedjaouad.prog_u5_w2.services.ViaggiService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.FieldError;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/viaggi")
@@ -20,4 +25,21 @@ public class ViaggiController {
     @GetMapping
     public List<Viaggio> findAll() {
         return this.viaggiService.findAll();
-    }}
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Viaggio create(@RequestBody @Validated ViaggioPayload body, BindingResult validationResult) {
+        if (validationResult.hasErrors()) {
+            List<String> errorsList = validationResult.getFieldErrors().stream()
+                    .map(FieldError::getDefaultMessage)
+                    .toList();
+            throw new ValidationException(errorsList);
+        }
+        return this.viaggiService.save(body);
+    }
+    @GetMapping("/{id}")
+    public Viaggio findById(@PathVariable UUID id) {
+        return this.viaggiService.findById(id);
+    }
+}
