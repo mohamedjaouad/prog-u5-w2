@@ -1,5 +1,7 @@
 package mohamedjaouad.prog_u5_w2.services;
 
+import com.cloudinary.Cloudinary;
+import com.cloudinary.utils.ObjectUtils;
 import lombok.extern.slf4j.Slf4j;
 import mohamedjaouad.prog_u5_w2.entities.Dipendente;
 import mohamedjaouad.prog_u5_w2.exceptions.BadRequestException;
@@ -7,17 +9,22 @@ import mohamedjaouad.prog_u5_w2.exceptions.NotFoundException;
 import mohamedjaouad.prog_u5_w2.payloads.DipendentePayload;
 import mohamedjaouad.prog_u5_w2.repositories.DipendentiRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Slf4j
 @Service
 public class DipendentiService {
     private final DipendentiRepository dipendentiRepository;
+    private final Cloudinary cloudinary;
 
-    public DipendentiService(DipendentiRepository dipendentiRepository) {
+    public DipendentiService(DipendentiRepository dipendentiRepository, Cloudinary cloudinary) {
         this.dipendentiRepository = dipendentiRepository;
+        this.cloudinary = cloudinary;
     }
     public List<Dipendente> findAll() {
         return this.dipendentiRepository.findAll();
@@ -39,5 +46,29 @@ public class DipendentiService {
     public Dipendente findById(UUID id) {
         return this.dipendentiRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException(id));
+    }
+    public Dipendente findByIdAndUpdate(UUID id, DipendentePayload body) {
+        Dipendente found = this.findById(id);
+        found.setUsername(body.getUsername());
+        found.setNome(body.getNome());
+        found.setCognome(body.getCognome());
+        found.setEmail(body.getEmail());
+        return this.dipendentiRepository.save(found);
+    }
+
+    public void findByIdAndDelete(UUID id) {
+        Dipendente found = this.findById(id);
+        this.dipendentiRepository.delete(found);
+    }
+    public Dipendente uploadAvatar(UUID id, MultipartFile file) {
+        Dipendente found = this.findById(id);
+        try {
+            Map uploadResult = this.cloudinary.uploader().upload(file.getBytes(), ObjectUtils.emptyMap());
+            String url = (String) uploadResult.get("url");
+            found.setAvatarUrl(url);
+            return this.dipendentiRepository.save(found);
+        } catch (IOException e) {
+            throw new BadRequestException("errore durante upload del img");
+        }
     }
 }

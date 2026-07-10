@@ -1,6 +1,7 @@
 package mohamedjaouad.prog_u5_w2.services;
 
 import lombok.extern.slf4j.Slf4j;
+import mohamedjaouad.prog_u5_w2.Enum.StatoViaggio;
 import mohamedjaouad.prog_u5_w2.entities.Viaggio;
 import mohamedjaouad.prog_u5_w2.exceptions.NotFoundException;
 import mohamedjaouad.prog_u5_w2.payloads.ViaggioPayload;
@@ -32,5 +33,22 @@ public class ViaggiService {
     public Viaggio findById(UUID id) {
         return this.viaggiRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException(id));
+    }
+    public Viaggio findByIdAndUpdate(UUID id, ViaggioPayload body) {
+        Viaggio found = this.findById(id);
+        found.setDestinazione(body.getDestinazione());
+        found.setData(body.getData());
+        return this.viaggiRepository.save(found);
+    }
+
+    public void findByIdAndDelete(UUID id) {
+        Viaggio found = this.findById(id);
+        this.viaggiRepository.delete(found);
+    }
+
+    public Viaggio updateStato(UUID id, StatoViaggio nuovoStato) {
+        Viaggio found = this.findById(id);
+        found.setStato(nuovoStato);
+        return this.viaggiRepository.save(found);
     }
 }

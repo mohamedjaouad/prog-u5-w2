@@ -48,4 +48,8 @@ public class PrenotazioniService {
         return this.prenotazioniRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException(id));
     }
+    public void findByIdAndDelete(UUID id) {
+        Prenotazione found = this.findById(id);
+        this.prenotazioniRepository.delete(found);
+    }
 }

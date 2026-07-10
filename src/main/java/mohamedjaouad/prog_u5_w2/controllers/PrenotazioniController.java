@@ -41,4 +41,10 @@ public class PrenotazioniController {
     public Prenotazione findById(@PathVariable UUID id) {
         return this.prenotazioniService.findById(id);
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable UUID id) {
+        this.prenotazioniService.findByIdAndDelete(id);
+    }
 }
