@@ -2,6 +2,7 @@ package mohamedjaouad.prog_u5_w2.payloads;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.ToString;
@@ -10,16 +11,20 @@ import lombok.ToString;
 @AllArgsConstructor
 @ToString
 public class DipendentePayload {
-    @NotBlank(message = "Lo username e obbligatorio")
+    @NotBlank(message = "Lo username è obbligatorio")
     private String username;
 
-    @NotBlank(message = "il nome e obbligatorio")
+    @NotBlank(message = "Il nome è obbligatorio")
     private String nome;
 
-    @NotBlank(message = "il cognome e obbligatorio")
+    @NotBlank(message = "Il cognome è obbligatorio")
     private String cognome;
 
-    @NotBlank(message = "email e obbligatoria")
-    @Email(message = "email deve essere in un formato valido")
+    @NotBlank(message = "L'email è obbligatoria")
+    @Email(message = "L'email deve essere in un formato valido")
     private String email;
+
+    @NotBlank(message = "La password è obbligatoria")
+    @Size(min = 8, message = "La password deve avere almeno 8 caratteri")
+    private String password;
 }

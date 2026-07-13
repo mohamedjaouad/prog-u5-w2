@@ -31,16 +31,17 @@ public class DipendentiService {
     }
     public Dipendente save(DipendentePayload body) {
         if (this.dipendentiRepository.existsByEmail(body.getEmail()))
-            throw new BadRequestException("email " + body.getEmail() + " e gia utilizzata");
+            throw new BadRequestException("email " + body.getEmail() + " E gia utilizzata");
 
         Dipendente newDipendente = new Dipendente(
                 body.getUsername(),
                 body.getNome(),
                 body.getCognome(),
-                body.getEmail()
+                body.getEmail(),
+                body.getPassword()
         );
         Dipendente saved = this.dipendentiRepository.save(newDipendente);
-        log.info("dipendente con id " + saved.getId() + " creato");
+        log.info("Dipendente con id " + saved.getId() + " creato");
         return saved;
     }
     public Dipendente findById(UUID id) {
@@ -54,6 +55,10 @@ public class DipendentiService {
         found.setCognome(body.getCognome());
         found.setEmail(body.getEmail());
         return this.dipendentiRepository.save(found);
+    }
+    public Dipendente findByEmail(String email) {
+        return this.dipendentiRepository.findByEmail(email)
+                .orElseThrow(() -> new NotFoundException("il dipendente con email " + email + " non e stato trovato"));
     }
 
     public void findByIdAndDelete(UUID id) {

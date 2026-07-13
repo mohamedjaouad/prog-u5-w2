@@ -26,17 +26,17 @@ public class DipendentiController {
     public List<Dipendente> findAll() {
         return this.dipendentiService.findAll();
     }
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public Dipendente create(@RequestBody @Validated DipendentePayload body, BindingResult validationResult) {
-        if (validationResult.hasErrors()) {
-            List<String> errorsList = validationResult.getFieldErrors().stream()
-                    .map(FieldError::getDefaultMessage)
-                    .toList();
-            throw new ValidationException(errorsList);
-        }
-        return this.dipendentiService.save(body);
-    }
+//    @PostMapping
+//    @ResponseStatus(HttpStatus.CREATED)
+//    public Dipendente create(@RequestBody @Validated DipendentePayload body, BindingResult validationResult) {
+//        if (validationResult.hasErrors()) {
+//            List<String> errorsList = validationResult.getFieldErrors().stream()
+//                    .map(FieldError::getDefaultMessage)
+//                    .toList();
+//            throw new ValidationException(errorsList);
+//        }
+//        return this.dipendentiService.save(body);
+//    }
     @GetMapping("/{id}")
     public Dipendente findById(@PathVariable UUID id) {
         return this.dipendentiService.findById(id);

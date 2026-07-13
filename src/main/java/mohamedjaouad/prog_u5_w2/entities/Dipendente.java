@@ -18,6 +18,7 @@ public class Dipendente {
     @Id
     @GeneratedValue
     private UUID id;
+
     @Column(nullable = false, unique = true)
     private String username;
 
@@ -30,13 +31,17 @@ public class Dipendente {
     @Column(nullable = false, unique = true)
     private String email;
 
+    @Column(nullable = false)
+    private String password;
+
     private String avatarUrl;
 
-    public Dipendente(String username, String nome, String cognome, String email) {
+    public Dipendente(String username, String nome, String cognome, String email, String password) {
         this.username = username;
         this.nome = nome;
         this.cognome = cognome;
         this.email = email;
+        this.password = password;
         this.avatarUrl = "https://ui-avatars.com/api/?name=" + nome + "+" + cognome;
     }
 }
