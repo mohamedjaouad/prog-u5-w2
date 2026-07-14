@@ -6,6 +6,7 @@ import mohamedjaouad.prog_u5_w2.payloads.StatoUpdatePayload;
 import mohamedjaouad.prog_u5_w2.payloads.ViaggioPayload;
 import mohamedjaouad.prog_u5_w2.services.ViaggiService;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.annotation.Validated;
@@ -30,6 +31,7 @@ public class ViaggiController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasAuthority('ADMIN')")
     public Viaggio create(@RequestBody @Validated ViaggioPayload body, BindingResult validationResult) {
         if (validationResult.hasErrors()) {
             List<String> errorsList = validationResult.getFieldErrors().stream()
@@ -39,11 +41,14 @@ public class ViaggiController {
         }
         return this.viaggiService.save(body);
     }
+
     @GetMapping("/{id}")
     public Viaggio findById(@PathVariable UUID id) {
         return this.viaggiService.findById(id);
     }
+
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public Viaggio update(@PathVariable UUID id, @RequestBody @Validated ViaggioPayload body, BindingResult validationResult) {
         if (validationResult.hasErrors()) {
             List<String> errorsList = validationResult.getFieldErrors().stream()
@@ -56,11 +61,13 @@ public class ViaggiController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasAuthority('ADMIN')")
     public void delete(@PathVariable UUID id) {
         this.viaggiService.findByIdAndDelete(id);
     }
 
     @PatchMapping("/{id}/stato")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public Viaggio updateStato(@PathVariable UUID id, @RequestBody @Validated StatoUpdatePayload body, BindingResult validationResult) {
         if (validationResult.hasErrors()) {
             List<String> errorsList = validationResult.getFieldErrors().stream()

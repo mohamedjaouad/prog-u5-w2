@@ -8,6 +8,7 @@ import mohamedjaouad.prog_u5_w2.exceptions.BadRequestException;
 import mohamedjaouad.prog_u5_w2.exceptions.NotFoundException;
 import mohamedjaouad.prog_u5_w2.payloads.DipendentePayload;
 import mohamedjaouad.prog_u5_w2.repositories.DipendentiRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -21,10 +22,12 @@ import java.util.UUID;
 public class DipendentiService {
     private final DipendentiRepository dipendentiRepository;
     private final Cloudinary cloudinary;
+    private final PasswordEncoder bcrypt;
 
-    public DipendentiService(DipendentiRepository dipendentiRepository, Cloudinary cloudinary) {
+    public DipendentiService(DipendentiRepository dipendentiRepository, Cloudinary cloudinary, PasswordEncoder bcrypt) {
         this.dipendentiRepository = dipendentiRepository;
         this.cloudinary = cloudinary;
+        this.bcrypt = bcrypt;
     }
     public List<Dipendente> findAll() {
         return this.dipendentiRepository.findAll();
@@ -38,7 +41,7 @@ public class DipendentiService {
                 body.getNome(),
                 body.getCognome(),
                 body.getEmail(),
-                body.getPassword()
+                this.bcrypt.encode(body.getPassword())
         );
         Dipendente saved = this.dipendentiRepository.save(newDipendente);
         log.info("Dipendente con id " + saved.getId() + " creato");

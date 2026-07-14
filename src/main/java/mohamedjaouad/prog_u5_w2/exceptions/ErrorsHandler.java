@@ -3,6 +3,7 @@ package mohamedjaouad.prog_u5_w2.exceptions;
 import mohamedjaouad.prog_u5_w2.payloads.ErrorsPayload;
 import mohamedjaouad.prog_u5_w2.payloads.ErrorsWithListPayload;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -40,5 +41,10 @@ public class ErrorsHandler {
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public ErrorsPayload handleUnauthorized(UnauthorizedException ex) {
         return new ErrorsPayload(ex.getMessage(), LocalDateTime.now());
+    }
+    @ExceptionHandler(AuthorizationDeniedException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public ErrorsPayload handleAccessDenied(AuthorizationDeniedException ex) {
+        return new ErrorsPayload("Non hai i permessi necessari per accedere a questa risorsa", LocalDateTime.now());
     }
 }
